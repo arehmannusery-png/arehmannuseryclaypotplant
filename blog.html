@@ -1,0 +1,818 @@
+<html>
+<head>
+    <title>Blog</title>
+    <style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f9fc;
+    color: #202436;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* NAVBAR */
+
+header {
+    background: #ffffff;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #202436;
+}
+
+.logo span,
+footer span {
+    color: #e99a48;
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #333;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #e99a48;
+}
+
+/* HERO */
+
+.hero {
+    max-width: 1200px;
+    margin: auto;
+    padding: 80px 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.tag,
+.section-heading span,
+.contact-info > span {
+    color: #e99a48;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(34px, 5vw, 55px);
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.hero p {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    background: #e99a48;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #c77b2d;
+}
+
+/* GENERAL SECTION */
+
+.section {
+    padding: 75px 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+    margin: 10px 0;
+}
+
+.section-heading p {
+    color: #777;
+}
+
+/* LATEST PRODUCT SLIDER */
+
+.product-slider,
+.blog-slider {
+    display: flex;
+    gap: 25px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 10px 5px 25px;
+}
+
+.product-slider::-webkit-scrollbar,
+.blog-slider::-webkit-scrollbar {
+    height: 7px;
+}
+
+.product-slider::-webkit-scrollbar-thumb,
+.blog-slider::-webkit-scrollbar-thumb {
+    background: #e99a48;
+    border-radius: 20px;
+}
+
+.product-card {
+    flex: 0 0 calc(33.333% - 17px);
+    min-width: 260px;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    scroll-snap-align: start;
+    transition: 0.3s;
+}
+
+.product-card:hover,
+.blog-card:hover {
+    transform: translateY(-7px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 22px;
+}
+
+.card-content h3 {
+    margin-bottom: 8px;
+}
+
+.card-content p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.card-content h4 {
+    color: #e99a48;
+    margin-bottom: 15px;
+}
+
+.card-btn {
+    display: inline-block;
+    background: #202436;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+/* PRODUCT GRID */
+
+.product-section {
+    max-width: 1200px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.design-card {
+    background: white;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+}
+
+.design-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.design-card a {
+    color: #e99a48;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* DIFFERENT CARD DESIGNS */
+
+.design-two {
+    border-radius: 0;
+}
+
+.design-two img {
+    height: 250px;
+}
+
+.design-three {
+    border-bottom: 5px solid #e99a48;
+}
+
+/* UPLOAD FORMS */
+
+.upload-section {
+    max-width: 800px;
+}
+
+.upload-form {
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+}
+
+.upload-form label {
+    display: block;
+    font-weight: bold;
+    margin: 15px 0 8px;
+}
+
+.upload-form input,
+.upload-form textarea,
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    outline: none;
+    font-family: inherit;
+}
+
+.upload-form input:focus,
+.upload-form textarea:focus,
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #e99a48;
+}
+
+.upload-form textarea,
+.contact-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.upload-form input[type="file"] {
+    background: #fff8ef;
+}
+
+.upload-form button {
+    margin-top: 20px;
+}
+
+/* BLOG */
+
+.blog-card {
+    flex: 0 0 calc(33.333% - 17px);
+    min-width: 260px;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    scroll-snap-align: start;
+    transition: 0.3s;
+}
+
+.blog-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.blog-content {
+    padding: 22px;
+}
+
+.blog-content span {
+    color: #e99a48;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.blog-content h3 {
+    margin: 10px 0;
+}
+
+.blog-content p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.blog-content a {
+    color: #e99a48;
+    font-weight: bold;
+}
+
+/* CONTACT */
+
+.contact-section {
+    padding: 80px 20px;
+    background: #202436;
+    color: white;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.contact-info {
+    max-width: 500px;
+    justify-self: end;
+}
+
+.contact-info h2 {
+    font-size: 35px;
+    margin: 15px 0;
+}
+
+.contact-info > p {
+    color: #ccc;
+    margin-bottom: 25px;
+}
+
+.contact-detail {
+    margin-top: 20px;
+}
+
+.contact-detail h3 {
+    color: #e99a48;
+}
+
+.contact-detail p {
+    color: #ddd;
+}
+
+.contact-form {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 500px;
+}
+
+.contact-form h2 {
+    color: #202436;
+    margin-bottom: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    margin-bottom: 15px;
+}
+
+.contact-form button {
+    width: 100%;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 35px 20px;
+    background: #151927;
+    color: white;
+}
+
+footer h2 {
+    margin-bottom: 10px;
+}
+
+footer p {
+    color: #aaa;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* TABLET RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .hero {
+        gap: 25px;
+    }
+
+    .hero-image img {
+        height: 350px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact-section {
+        gap: 30px;
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 10px;
+    }
+
+    .nav-links {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 45px 20px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-image img {
+        height: 270px;
+    }
+
+    .section {
+        padding: 50px 15px;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-card,
+    .blog-card {
+        flex: 0 0 85%;
+    }
+
+    .upload-form {
+        padding: 22px;
+    }
+
+    .contact-section {
+        grid-template-columns: 1fr;
+        padding: 50px 20px;
+    }
+
+    .contact-info {
+        justify-self: start;
+    }
+
+    .contact-info h2 {
+        font-size: 29px;
+    }
+
+    .contact-form {
+        padding: 22px;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header>
+    <nav class="navbar">
+        <a href="#" class="logo">STORE<span>.</span></a>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#product">Product</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="tag">WELCOME TO OUR STORE</span>
+        <h1>Discover The Best Products For Your Lifestyle</h1>
+        <p>
+            Explore our latest collection of premium quality products.
+            Find your favorite products with modern style and quality.
+        </p>
+        <a href="#product" class="btn">Explore Products</a>
+    </div>
+
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?w=900"
+        alt="Store collection">
+    </div>
+</section>
+
+<!-- LATEST PRODUCTS -->
+<section class="section" id="product">
+    <div class="section-heading">
+        <span>OUR COLLECTION</span>
+        <h2>Latest Products</h2>
+        <p>Explore our three latest featured products.</p>
+    </div>
+
+    <div class="product-slider">
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600" alt="Watch">
+            <div class="card-content">
+                <h3>Premium Watch</h3>
+                <p>Elegant design with premium quality.</p>
+                <h4>$49.99</h4>
+                <a href="#contact" class="card-btn">Contact Now</a>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" alt="Shoes">
+            <div class="card-content">
+                <h3>Sport Shoes</h3>
+                <p>Comfortable and stylish footwear.</p>
+                <h4>$59.99</h4>
+                <a href="#contact" class="card-btn">Contact Now</a>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600" alt="Headphones">
+            <div class="card-content">
+                <h3>Wireless Headphones</h3>
+                <p>Enjoy premium sound quality.</p>
+                <h4>$39.99</h4>
+                <a href="#contact" class="card-btn">Contact Now</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- PRODUCT DESIGNS -->
+<section class="section product-section">
+    <div class="section-heading">
+        <span>OUR PRODUCTS</span>
+        <h2>Explore Our Products</h2>
+        <p>Discover our beautiful and unique product collection.</p>
+    </div>
+
+    <div class="product-grid">
+
+        <div class="design-card design-one">
+            <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600" alt="Camera">
+            <div class="card-content">
+                <h3>Classic Camera</h3>
+                <p>Premium product collection.</p>
+                <a href="#contact">View Details →</a>
+            </div>
+        </div>
+
+        <div class="design-card design-two">
+            <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=600" alt="Smart watch">
+            <div class="card-content">
+                <h3>Smart Watch</h3>
+                <p>Modern technology and style.</p>
+                <a href="#contact">View Details →</a>
+            </div>
+        </div>
+
+        <div class="design-card design-three">
+            <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=600" alt="Perfume">
+            <div class="card-content">
+                <h3>Luxury Perfume</h3>
+                <p>Elegant and beautiful fragrance.</p>
+                <a href="#contact">View Details →</a>
+            </div>
+        </div>
+
+        <div class="design-card design-one">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600" alt="Headphones">
+            <div class="card-content">
+                <h3>Headphones</h3>
+                <p>Premium audio experience.</p>
+                <a href="#contact">View Details →</a>
+            </div>
+        </div>
+
+        <div class="design-card design-two">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600" alt="Watch">
+            <div class="card-content">
+                <h3>Luxury Watch</h3>
+                <p>Perfect for every occasion.</p>
+                <a href="#contact">View Details →</a>
+            </div>
+        </div>
+
+        <div class="design-card design-three">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" alt="Shoes">
+            <div class="card-content">
+                <h3>Fashion Shoes</h3>
+                <p>Comfort meets modern fashion.</p>
+                <a href="#contact">View Details →</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- UPLOAD PRODUCT -->
+<section class="section upload-section">
+    <div class="section-heading">
+        <span>MANAGE YOUR STORE</span>
+        <h2>Upload New Product</h2>
+        <p>Add your product details and select a product image.</p>
+    </div>
+
+    <form class="upload-form" action="#" method="post" enctype="multipart/form-data">
+        <label>Product Name</label>
+        <input type="text" placeholder="Enter product name">
+
+        <label>Product Price</label>
+        <input type="text" placeholder="Enter product price">
+
+        <label>Product Description</label>
+        <textarea placeholder="Write product description"></textarea>
+
+        <label>Upload Product Image</label>
+        <input type="file" accept="image/*">
+
+        <button type="submit" class="btn">Upload Product</button>
+    </form>
+</section>
+
+<!-- BLOG SECTION -->
+<section class="section blog-section" id="blog">
+    <div class="section-heading">
+        <span>OUR NEWS & STORIES</span>
+        <h2>Latest Blogs</h2>
+        <p>Read our latest news, stories and product updates.</p>
+    </div>
+
+    <div class="blog-slider">
+
+        <article class="blog-card">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600" alt="Fashion">
+            <div class="blog-content">
+                <span>Fashion & Lifestyle</span>
+                <h3>Latest Fashion Collection</h3>
+                <p>Discover modern fashion trends and stylish collections.</p>
+                <a href="#contact">Read More →</a>
+            </div>
+        </article>
+
+        <article class="blog-card">
+            <img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=600" alt="Interior">
+            <div class="blog-content">
+                <span>Design & Lifestyle</span>
+                <h3>Modern Lifestyle Ideas</h3>
+                <p>Explore beautiful ideas for your everyday lifestyle.</p>
+                <a href="#contact">Read More →</a>
+            </div>
+        </article>
+
+        <article class="blog-card">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600" alt="Shopping">
+            <div class="blog-content">
+                <span>Shopping Guide</span>
+                <h3>Best Shopping Experience</h3>
+                <p>Learn how to discover quality products for your needs.</p>
+                <a href="#contact">Read More →</a>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<!-- UPLOAD BLOG -->
+<section class="section upload-section">
+    <div class="section-heading">
+        <span>CREATE CONTENT</span>
+        <h2>Upload Your Blog</h2>
+        <p>Share your latest stories and updates.</p>
+    </div>
+
+    <form class="upload-form" action="#" method="post" enctype="multipart/form-data">
+        <label>Blog Title</label>
+        <input type="text" placeholder="Enter blog title">
+
+        <label>Blog Description</label>
+        <textarea placeholder="Write your blog description"></textarea>
+
+        <label>Upload Blog Image</label>
+        <input type="file" accept="image/*">
+
+        <button type="submit" class="btn">Publish Blog</button>
+    </form>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section" id="contact">
+    <div class="contact-info">
+        <span>GET IN TOUCH</span>
+        <h2>Contact Our Store</h2>
+        <p>
+            Have questions about our products? Contact us for more
+            information, product details and orders.
+        </p>
+
+        <div class="contact-detail">
+            <h3>Phone Number</h3>
+            <p>+92 300 1234567</p>
+        </div>
+
+        <div class="contact-detail">
+            <h3>Our Location</h3>
+            <p>Pakistan</p>
+        </div>
+
+        <div class="contact-detail">
+            <h3>Store Description</h3>
+            <p>Quality products, modern designs and excellent service.</p>
+        </div>
+    </div>
+
+    <form class="contact-form" action="#" method="post">
+        <h2>Send Us A Message</h2>
+
+        <input type="text" placeholder="Your Name">
+        <input type="tel" placeholder="Your Phone Number">
+        <input type="text" placeholder="Your Location">
+        <textarea placeholder="Your Message"></textarea>
+
+        <button type="submit" class="btn">Send Message</button>
+    </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h2>STORE<span>.</span></h2>
+    <p>Premium Products | Quality | Style</p>
+    <p>© 2026 All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

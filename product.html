@@ -1,0 +1,821 @@
+<html>
+<head>
+    <title>My Product Store</title>
+
+    <style>
+        
+/* =========================
+   GENERAL STYLING
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f8f8;
+    color: #222;
+    line-height: 1.6;
+}
+
+img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* =========================
+   HEADER / NAVBAR
+========================= */
+
+.header {
+    background: #fff;
+    padding: 18px 5%;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #b8860b;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #b8860b;
+}
+
+#menu {
+    display: none;
+}
+
+.menu-icon {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    min-height: 500px;
+    padding: 70px 7%;
+    background: #f0e9df;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: #29231d;
+}
+
+.hero-content p {
+    font-size: 17px;
+    color: #666;
+    margin-bottom: 25px;
+    max-width: 500px;
+}
+
+.hero-image {
+    flex: 1;
+}
+
+.hero-image img {
+    height: 370px;
+    border-radius: 15px;
+    object-fit: cover;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 30px;
+    background: #b8860b;
+    color: #fff;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #222;
+    transform: translateY(-3px);
+}
+
+/* =========================
+   LATEST PRODUCTS
+========================= */
+
+.latest-products {
+    padding: 70px 5%;
+    text-align: center;
+}
+
+.latest-products h2,
+.products h2 {
+    font-size: 32px;
+    margin-bottom: 35px;
+    color: #29231d;
+}
+
+.latest-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.latest-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+    transition: 0.3s;
+    text-align: left;
+}
+
+.latest-card:hover {
+    transform: translateY(-7px);
+}
+
+.latest-card img {
+    height: 500px;
+}
+
+.latest-card h3 {
+    padding: 15px 15px 5px;
+    font-size: 19px;
+}
+
+.latest-card p {
+    padding: 0 15px 18px;
+    color: #b8860b;
+    font-weight: bold;
+}
+
+/* =========================
+   PRODUCT SLIDER
+========================= */
+
+.products {
+    padding: 70px 5%;
+    background: #f0e9df;
+    text-align: center;
+}
+
+.product-slider {
+    display: flex;
+    gap: 22px;
+    overflow-x: auto;
+    padding: 10px 5px 25px;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+}
+
+.product-slider::-webkit-scrollbar {
+    height: 10px;
+}
+
+.product-slider::-webkit-scrollbar-thumb {
+    background: #b8860b;
+    border-radius: 10px;
+}
+
+.product-card {
+    flex: 0 0 250px;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: left;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    scroll-snap-align: start;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+}
+
+.product-card img {
+    height: 230px;
+}
+
+.product-card h3 {
+    padding: 12px 15px 5px;
+    font-size: 18px;
+}
+
+.product-card p {
+    padding: 0 15px 15px;
+    color: #b8860b;
+    font-weight: bold;
+}
+
+.slider-note {
+    margin-top: 15px;
+    color: #777;
+    font-size: 14px;
+}
+
+/* =========================
+   FEATURED PRODUCTS
+========================= */
+
+.featured {
+    padding: 65px 7%;
+    display: flex;
+    align-items: center;
+    gap: 45px;
+    background: #fff;
+}
+
+.featured-image,
+.featured-content {
+    flex: 1;
+}
+
+.featured-image img {
+    height: 350px;
+    border-radius: 12px;
+}
+
+.featured-content h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.featured-content p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.reverse {
+    flex-direction: row-reverse;
+    background: #f8f5f0;
+}
+
+/* =========================
+   CONTACT SECTION
+========================= */
+
+.contact {
+    padding: 70px 5%;
+    background: #29231d;
+    color: #fff;
+    text-align: center;
+}
+
+.contact h2 {
+    font-size: 34px;
+    margin-bottom: 30px;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.contact-card {
+    padding: 25px 15px;
+    background: #39322a;
+    border-radius: 10px;
+}
+
+.contact-card h3 {
+    color: #e5bd58;
+    margin-bottom: 12px;
+}
+
+.contact-card p {
+    color: #eee;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #171411;
+    color: #ccc;
+    text-align: center;
+    padding: 22px 15px;
+    font-size: 14px;
+}
+
+/* =========================
+   TABLET RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+    .hero {
+        padding: 50px 5%;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .latest-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .featured {
+        padding: 50px 5%;
+        gap: 25px;
+    }
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 650px) {
+
+    .header {
+        padding: 15px 5%;
+    }
+
+    .menu-icon {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: #fff;
+        flex-direction: column;
+        gap: 0;
+        padding: 10px 0;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.08);
+    }
+
+    .nav-links li {
+        width: 100%;
+        text-align: center;
+        padding: 13px;
+    }
+
+    #menu:checked ~ .nav-links {
+        display: flex;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 45px 5%;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .hero-content p {
+        font-size: 15px;
+    }
+
+    .hero-image img {
+        height: 260px;
+    }
+
+    .latest-products,
+    .products {
+        padding: 50px 5%;
+    }
+
+    .latest-products h2,
+    .products h2 {
+        font-size: 27px;
+    }
+
+    .latest-container {
+        grid-template-columns: 1fr;
+    }
+
+    .latest-card img {
+        height: 330px;
+    }
+
+    .product-card {
+        flex-basis: 220px;
+    }
+
+    .product-card img {
+        height: 200px;
+    }
+
+    .featured,
+    .reverse {
+        flex-direction: column;
+        padding: 45px 5%;
+        text-align: center;
+    }
+
+    .featured-image img {
+        height: 260px;
+    }
+
+    .featured-content h2 {
+        font-size: 27px;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    .contact h2 {
+        font-size: 28px;
+    }
+}
+
+
+    </style>
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header>
+    <nav class="navbar">
+        <h2 class="logo">A Rehman Nusery<span> Clay pot & Cactus Plant</span></h2>
+
+        <input type="checkbox" id="menu">
+        <label for="menu" class="menu-icon">☰</label>
+
+        <ul class="nav-links">
+            <li><a href="file:///C:/Users/AIT/Music/Simple/index.html">Home</a></li>
+            <li><a href="product.html">Product</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- HOME SECTION -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Welcome To Our Store</h1>
+        <h2>Discover Latest Products</h2>
+
+        <p>
+            Explore our latest product collection.
+            We provide quality products with beautiful
+            designs and affordable prices.Order any 4 products today! For order confirmation, contact us on WhatsApp now. 
+            Simply take a screenshot of your selected products and send it to us on WhatsApp.
+             Enjoy FREE DELIVERY on your order. Place your order now and bring more beauty and freshness to your home!
+        </p>
+
+        <a href="#products" class="btn">Explore Products</a>
+    </div>
+
+    <div class="hero-image">
+        <img src="Stair Decorative Pot plant.jpeg"
+             alt="Featured Product">
+    </div>
+</section>
+
+<!-- LATEST PRODUCTS: 3 PRODUCTS -->
+<section class="latest-products">
+    <h2>Latest Products</h2>
+    <p>Give your plants a beautiful home with premium clay pots. These Clay pots add a natural, elegant touch to your garden and interior spaces.</p>
+
+    <div class="latest-container">
+
+        <div class="latest-card">
+            <img src="Tere Cotta Clay.jpeg"
+                 alt="Classic Watch">
+            <h3>Tere Cotta Clay </h3>
+            <p>Stylish decoration office & House indoor clay pot</p>
+            <h4>Rs 1200</h4>
+        </div>
+
+        <div class="latest-card">
+            <img src="Tera Cotta clay.jfif"
+                 alt="">
+            <h3>Simple Tera Cotta Clay</h3>
+            <p>Comfortable modern design plant clay pot.</p>
+            <h4>Rs 1200</h4>
+        </div>
+
+        <div class="latest-card">
+            <img src="Tera Cotta Clay U Shape.jpeg"
+                 alt="Headphones">
+            <h3>Tera Cotta Clay U Shape</h3>
+            <p>Office use clay pot design adds a traditional touch, enhances plant beauty</p>
+            <h4>Rs 1200</h4>
+        </div>
+
+    </div>
+</section>
+
+<!-- ALL PRODUCTS: 6 SLIDER CARDS -->
+<section class="products" id="products">
+
+    <h2>Our Products</h2>
+    <p>Discover Our Latest Collection</p>
+
+    <div class="product-slider">
+
+        <div class="product-card">
+            <img src="Face Clay.jpeg"
+                 alt="Watch">
+            <h3>Classic Watch</h3>
+            <p>Perfect for decorating indoor plants, outdoor garden clay pot.</p>
+            <h4>Rs 1200</h4>
+        </div>
+
+        <div class="product-card">
+            <img src="Design Clay line.jpg"
+                 alt="Shoes">
+            <h3>Design Clay line </h3>
+            <p>Bring nature closer to your home with beautiful clay pots.</p>
+            <h4>Rs 1200</h4>
+        </div>
+
+        <div class="product-card">
+            <img src="Tera Cotta clay.jfif"
+                 alt="Headphones">
+            <h3>Tera Cotta clay</h3>
+            <p>Clay pots add a natural, elegant touch to your garden and interior spaces.</p>
+            <h4>Rs 1200</h4>
+        </div>
+
+        
+        <div class="product-card">
+            <img src="Tere Cotta Clay.jpeg"
+                 alt="Camera">
+            <h3>Tere Cotta Clay sindh</h3>
+            <p>Give your plants a beautiful home with premium clay pots.</p>
+            <h4>Rs 1200</h4>
+        </div>
+
+        <div class="product-card">
+            <img src="Tera Cotta Clay U Shape.jpeg"
+                 alt="Smart Watch">
+            <h3>Tera Cotta Clay U Shape</h3>
+            <p>Modern technology Beautiful Pots, Healthy Plants.</p>
+            <h4>Rs 1200</h4>
+        </div>
+
+        <div class="product-card">
+            <img src="Brown Rectangular plastic pot.jfif"
+                 alt="Camera Accessory">
+            <h3>Brown Rectangular plastic pot </h3>
+            <p>Decorate your home and garden with beautiful clay pots.</p>
+            <h4>Rs 1200</h4>
+        </div>
+
+    </div>
+
+    <section class="latest-products">
+    <h2>Latest Products</h2>
+    <p>Explore Our New Arrivals</p>
+
+    <div class="latest-container">
+
+        <div class="latest-card">
+            <img src="wood Wall stand.jfif"
+                 alt="Classic Watch">
+            <h3>Wood Wall Stand</h3>
+            <p>Wood Wall stand Decorate your home and garden with beautiful clay pots.</p>
+            <h4>Rs 2000</h4>
+        </div>
+
+        <div class="latest-card">
+            <img src="Black Plastic Pot-5 inches.jpg"
+                 alt="">
+            <h3>Black Plastic Pot-5 inches</h3>
+            <p>Comfortable and modern clay pot save damage long lasting & stock Avaliable now</p>
+            <h4>Rs 500</h4>
+        </div>
+
+        <div class="latest-card">
+            <img src="Bird House.png"
+                 alt="Headphones">
+            <h3>Bird House</h3>
+            <p>Birds House Enjoy your favourite anywhere.</p>
+            <h4>Rs 1000</h4>
+        </div>
+
+    </div>
+</section>
+
+<!-- ALL PRODUCTS: 6 SLIDER CARDS -->
+<section class="products" id="products">
+
+    <h2>Our Products</h2>
+    <p>Discover Our Latest Collection</p>
+
+    <div class="product-slider">
+
+        <div class="product-card">
+            <img src="Ribbed Plastic Pot.jfif"
+                 alt="Watch">
+            <h3>Ribbed Plastic Pot</h3>
+            <p>Beautiful and stylish Ribbed Plastic Pot & Stock Avalaible different Colour</p>
+            <h4>Rs 500</h4>
+        </div>
+
+        <div class="product-card">
+            <img src="Hanging Basket.webp"
+                 alt="Shoes">
+            <h3>Hanging Basket</h3>
+            <p>Comfortable pot for daily use Hanging Basket & Stock Avaliable now Different Colour now</p>
+            <h4>Rs 800</h4>
+        </div>
+
+        <div class="product-card">
+            <img src="Red Grafted Cactus.jfif"
+                 alt="Headphones">
+            <h3>Red Grafted Cactus</h3>
+            <p>Red Grafted Cactus perfect colour choose.</p>
+            <h4>Rs 1200</h4>
+        </div>
+
+        
+        <div class="product-card">
+            <img src="yellow Grafted Cactus.jfif"
+                 alt="Camera">
+            <h3>yellow Grafted Cactus</h3>
+            <p>Cactus plants are a beautiful choice for modern homes, offices, and workplaces.</p>
+            <h4>Rs 1200</h4>
+        </div>
+
+        <div class="product-card">
+            <img src="Pink Grafted Cactus.jfif"
+                 alt="Smart Watch">
+            <h3>Pink Grafted Cactus</h3>
+            <p>People love using cactus plants on office desks, meeting room tables, shelves, and home corners.</p>
+            <h4>Rs 1200</h4>
+        </div>
+
+        <div class="product-card">
+            <img src="Brown Rectangular plastic pot.jfif"
+                 alt="Camera Accessory">
+            <h3>Brown Rectangular plastic pot </h3>
+            <p>Useful accessory for photography.</p>
+            <h4>Rs.800</h4>
+        </div>
+
+        
+
+
+    </div>
+
+    <p class="slider-note">
+        Swipe left or right to explore all products.
+    </p>
+
+</section>
+
+<!-- FEATURED PRODUCT 1 -->
+<section class="featured">
+
+    <div class="featured-image">
+        <img src="clay pot office.png"
+             alt="Featured Watch">
+    </div>
+
+    <div class="featured-content">
+        <h2>clay pot sindh</h2>
+
+        <p>
+            Cactus plants are a beautiful choice for modern homes, offices, and workplaces. 
+            Clay pot unique shapes and attractive designs create a fresh and stylish impression.
+        </p>
+
+        <h3>Price: Rs. 1200</h3>
+
+        <a href="#contact" class="btn">Contact Us</a>
+    </div>
+
+</section>
+
+<!-- FEATURED PRODUCT 2 -->
+<section class="featured reverse">
+
+    <div class="featured-image">
+        <img src="acb29b7e-4cb8-4ce5-a6a7-1d25656702a0.png"
+             alt="Featured Headphones">
+    </div>
+
+    <div class="featured-content">
+        <h2>clay pot u shape line</h2>
+
+        <p>
+            Explore this special product from our store.
+            It combine Clay pots modern design, quality materials
+            and useful features to give customers
+            an excellent shopping experience.
+        </p>
+
+        <h3>Price: Rs. 1200</h3>
+
+        <a href="#contact" class="btn">Contact Us</a>
+    </div>
+
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact" id="contact">
+
+    <h2>Contact Us</h2>
+
+    <p>We Are Always Here To Help You.</p>
+
+    <div class="contact-container">
+
+        <div class="contact-card">
+            <h3>Phone Number</h3>
+            <p>
+                <a href="tel:+923001234567">
+                    +92 370 3587724
+                </a>
+            </p>
+        </div>
+
+        <div class="contact-card">
+            <h3>Our Location</h3>
+            <p>Your Shop Address, Pakistan</p>
+        </div>
+
+        <div class="contact-card">
+            <h3>Email Address</h3>
+            <p>
+               arehmannusery@gmail.com
+            </p>
+        </div>
+
+    </div>
+
+    <div class="contact-card">
+            <h3>WhatApp +92 370 3587724</h3>
+            <p>
+               Order any 4 products today! For order confirmation, contact us on WhatsApp now. 
+               Simply take a screenshot of your selected products and send it to us on WhatsApp. Enjoy FREE DELIVERY on your order. 
+               Place your order now and bring more beauty and freshness to your home!
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h3>A Rehman Nusery Clay pot & Cactus Plant</h3>
+    <p>© 2026 All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
